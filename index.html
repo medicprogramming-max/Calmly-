@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Anxiolysis Calmly - Instant anxiety relief through breathing, grounding, and acceptance.">
+    <meta name="theme-color" content="#7ABFDD">
+    <title>Anxiolysis Calmly</title>
+    
+    <!-- Fonts: Inter (loaded from Google Fonts with extensive system fallbacks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* * DESIGN SYSTEM & VARIABLES
+         * UPDATED: Blue palette is now richer and more saturated. Neutrals are shifted to cool blue tones.
+         */
+        :root {
+            /* Palette - Blue (MORE BLUE!) */
+            --col-blue-primary: #7ABFDD; /* Deeper Tranquil Blue (Ocean/Sky) */
+            --col-blue-cloud: #BBE9F9;   /* Mid Sky Blue */
+            --col-blue-ultra: #E9F6FC;   /* Ultra Soft Blue (Base) */
+
+            /* Palette - Mint (Kept soft but slightly cooler) */
+            --col-mint-primary: #BBE7E1; /* Cooler Mint (Respiratory) */
+            --col-mint-wash: #D7F6E9;
+            --col-mint-white: #EAFDF5;
+
+            /* Palette - Lavender (Kept for mental tension release) */
+            --col-lav-primary: #D9D2F1; 
+            --col-lav-mist: #E8E2F7;
+            --col-lav-white: #F5F1FA;
+
+            /* Palette - Neutrals (Shifted to cool/blue tones for grounding) */
+            --col-warm-cream: #F0F7FA; /* Cool Blue-Cream (Was Warm Cream) */
+            --col-calm-sand: #EFECE4; /* Kept subtle */
+            --col-neutral-white: #F7F9FB; /* Blue-Neutral White */
+            --col-white: #FFFFFF;
+
+            /* Palette - Text */
+            --col-text-heading: #385472;
+            --col-text-body: #2E3E46;
+            --col-text-muted: #5B6B73;
+            --col-text-inverse: #FFFFFF;
+
+            /* UI Tokens */
+            --radius-soft: 16px;
+            --radius-pill: 999px;
+            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.04);
+            --shadow-float: 0 10px 30px rgba(56, 84, 114, 0.08);
+            
+            /* Transitions */
+            --ease-enter: cubic-bezier(0.0, 0.0, 0.2, 1);
+            --ease-exit: cubic-bezier(0.4, 0.0, 1, 1);
+            --dur-short: 200ms;
+            --dur-med: 300ms;
+            --dur-long: 500ms;
+        }
+
+        /* Dark Mode Override (derived values for eye comfort) */
+        [data-theme="night"] {
+            --col-blue-primary: #1C3A50;
+            --col-blue-cloud: #142838;
+            --col-blue-ultra: #0D1A25;
+            --col-mint-primary: #2D5246;
+            --col-mint-wash: #1F3830;
+            --col-mint-white: #121F1B;
+            --col-lav-primary: #453F55;
+            --col-lav-mist: #2E2A3A;
+            --col-lav-white: #1A1821;
+            --col-warm-cream: #1A2126; /* Dark cool neutral */
+            --col-calm-sand: #363430;
+            --col-neutral-white: #121212;
+            --col-white: #1E1E1E;
+            --col-text-heading: #D0E6F5;
+            --col-text-body: #B0C4D0;
+            --col-text-muted: #7A8C96;
+            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* RESET & BASE */
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--col-neutral-white);
+            color: var(--col-text-body);
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color var(--dur-med), color var(--dur-med);
+        }
+
+        button {
+            font-family: inherit;
+            border: none;
+            background: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        /* UTILITIES */
+        .hidden { display: none !important; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+        .fade-in { animation: fadeIn var(--dur-med) var(--ease-enter) forwards; }
+        .fade-out { animation: fadeOut var(--dur-short) var(--ease-exit) forwards; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(10px); } }
+
+        /* LAYOUT & NAVIGATION */
+        #app {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .view-section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            background: var(--col-neutral-white);
+            transition: opacity var(--dur-med);
+        }
+
+        .app-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            pointer-events: none;
+        }
+        .app-header > * { pointer-events: auto; }
+
+        .nav-btn {
+            background: var(--col-white);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--col-text-muted);
+            transition: transform 0.2s, color 0.2s;
+        }
+        .nav-btn:hover { transform: scale(1.05); color: var(--col-text-heading); }
+        .nav-btn.active { color: var(--col-blue-primary); background: var(--col-blue-ultra); }
+        
+        /* * SECTION A: HOME (Instant Calm) 
+         */
+        #home-view {
+            /* Using the new, richer blue gradient */
+            background: linear-gradient(180deg, var(--col-blue-ultra) 0%, var(--col-blue-cloud) 50%, var(--col-blue-primary) 100%);
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .quote-container {
+            max-width: 600px;
+            margin-bottom: 48px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .quote-text {
+            font-size: clamp(22px, 4vw, 32px);
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--col-text-heading);
+            margin-bottom: 16px;
+            transition: opacity 500ms ease;
+        }
+
+        .quote-cat {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--col-text-muted);
+            font-weight: 600;
+            background: rgba(255,255,255,0.4);
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            align-self: center;
+            display: inline-block;
+        }
+
+        .cta-breathe {
+            /* Green CTA retained for contrast and respiratory theme */
+            background: linear-gradient(135deg, var(--col-mint-primary), #8FD3C0);
+            color: #1D453A;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 16px 40px;
+            border-radius: var(--radius-pill);
+            box-shadow: var(--shadow-float);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .cta-breathe:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(56, 84, 114, 0.15); }
+        .cta-breathe:active { transform: scale(0.98); }
+
+        .secondary-controls {
+            margin-top: 40px;
+            display: flex;
+            gap: 16px;
+        }
+        .icon-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--col-text-muted);
+            font-size: 11px;
+            font-weight: 500;
+        }
+        .icon-btn .btn-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .icon-btn:hover .btn-circle { background: #fff; }
+        .anxious-btn .btn-circle { background: #FFE0E0; color: #8a3c3c; }
+
+        /* * SECTION B: BREATHING ROOM 
+         */
+        #breathing-view {
+            background: var(--col-neutral-white);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .breath-viz-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .breath-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            /* Uses the new, deeper primary blue */
+            background: var(--col-blue-primary); 
+            will-change: transform, background-color;
+        }
+
+        .instruction-text {
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--col-text-heading);
+            margin-bottom: 8px;
+            min-height: 36px;
+            text-align: center;
+        }
+
+        .breath-timer {
+            font-size: 14px;
+            color: var(--col-text-muted);
+            margin-bottom: 32px;
+        }
+
+        .breath-controls {
+            display: flex;
+            gap: 20px;
+            background: var(--col-white);
+            padding: 8px;
+            border-radius: var(--radius-pill);
+            box-shadow: var(--shadow-subtle);
+        }
+        .control-chip {
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--col-text-muted);
+            transition: all 0.2s;
+        }
+        .control-chip.active {
+            background: var(--col-blue-cloud);
+            color: var(--col-text-heading);
+        }
+
+        /* * SECTION C: QUOTES LIBRARY 
+         */
+        #library-view {
+            padding-top: 80px;
+            /* Uses the new cool cream/neutral base */
+            background: var(--col-warm-cream); 
+        }
+
+        .library-header {
+            /* Uses the new cool cream/neutral base for backdrop */
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(240, 247, 250, 0.95); /* Adjusted from original F5F3EB */
+            backdrop-filter: blur(10px);
+            padding: 16px 24px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .search-bar {
+            width: 100%;
+            background: var(--col-white);
+            border: 1px solid rgba(0,0,0,0.05);
+            padding: 12px 16px;
+            border-radius: var(--radius-soft);
+            font-size: 16px;
+            color: var(--col-text-body);
+            outline: none;
+            box-shadow: var(--shadow-subtle);
+        }
+        
+        .filter-chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .filter-chips::-webkit-scrollbar { display: none; }
+
+        .chip {
+            white-space: nowrap;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            background: var(--col-white);
+            color: var(--col-text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .chip.active {
+            background: var(--col-text-heading);
+            color: var(--col-white);
+        }
+
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            padding-bottom: 40px;
+        }
+
+        .quote-card {
+            background: var(--col-white);
+            padding: 24px;
+            border-radius: 22px;
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            transition: transform 0.2s;
+        }
+        /* Category Colors for Cards - Updated to prioritize blue/cool tones */
+        .card-cat-Grounding { background-color: var(--col-warm-cream); } /* Cool Neutral */
+        .card-cat-Acceptance { background-color: var(--col-lav-mist); }
+        .card-cat-Cognitive { background-color: var(--col-blue-ultra); } /* Soft Blue */
+        .card-cat-Compassion { background-color: var(--col-neutral-white); } /* Neutral White */
+        .card-cat-Safety { background-color: var(--col-mint-white); }
+        .card-cat-Breathing { background-color: var(--col-blue-cloud); } /* Mid Blue */
+
+        .quote-card p {
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.5;
+            margin: 0;
+            color: var(--col-text-heading);
+        }
+        .card-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 12px;
+        }
+        .action-btn {
+            color: var(--col-text-muted);
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        .action-btn:hover { opacity: 1; color: var(--col-text-heading); }
+
+        /* TOAST */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--col-lav-primary);
+            color: var(--col-text-heading);
+            padding: 10px 24px;
+            border-radius: var(--radius-pill);
+            box-shadow: var(--shadow-float);
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 200;
+        }
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* ICONS SVG */
+        svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        @media (min-width: 768px) {
+            .view-section { padding: 40px; }
+            .quote-text { font-size: 32px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .breath-circle { transition: none !important; animation: none !important; }
+            * { transition: background 0s, opacity 0.2s !important; animation-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV / HEADER -->
+    <header class="app-header">
+        <div style="font-weight:700; color:var(--col-text-heading); font-size:18px;">Anxiolysis</div>
+        <div style="display:flex; gap:12px;">
+            <button class="nav-btn" onclick="app.navTo('home')" aria-label="Home">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            </button>
+            <button class="nav-btn" onclick="app.navTo('library')" aria-label="Library">
+                <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </button>
+            <button class="nav-btn" onclick="app.toggleTheme()" aria-label="Toggle Theme">
+                <svg viewBox="0 0 24 24" id="theme-icon"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="app">
+        
+        <!-- A: HOME VIEW -->
+        <section id="home-view" class="view-section">
+            <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; width:100%;">
+                <div class="quote-container" aria-live="polite">
+                    <span class="quote-cat" id="home-quote-cat">...</span>
+                    <h1 class="quote-text" id="home-quote-text">...</h1>
+                    <button class="action-btn" onclick="app.toggleFavoriteHome()" aria-label="Save to favorites">
+                        <svg viewBox="0 0 24 24" id="home-heart" style="width:20px;height:20px;stroke-width:1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                </div>
+
+                <button class="cta-breathe" onclick="app.startBreathing()">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                    Breathe with me
+                </button>
+
+                <div class="secondary-controls">
+                    <button class="icon-btn" onclick="audioEngine.toggleSound()">
+                        <div class="btn-circle">
+                            <svg viewBox="0 0 24 24" id="sound-icon"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                        </div>
+                        <span id="sound-label">Off</span>
+                    </button>
+
+                    <button class="icon-btn anxious-btn" onclick="app.panicMode()">
+                        <div class="btn-circle">
+                            <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        </div>
+                        <span>Anxious</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- B: BREATHING ROOM -->
+        <section id="breathing-view" class="view-section hidden">
+            <button style="position:absolute; top:80px; right:24px; color:var(--col-text-muted);" onclick="app.stopBreathing()" aria-label="Close Breathing">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <div class="breath-viz-container">
+                <!-- SVG Circle Visualization -->
+                <div id="breath-circle" class="breath-circle"></div>
+            </div>
+
+            <div class="instruction-text" id="breath-instruction">Prepare...</div>
+            <div class="breath-timer" id="breath-timer">--</div>
+
+            <div class="breath-controls">
+                <button class="control-chip active" onclick="breathingEngine.setPattern('short')">4-4-8</button>
+                <button class="control-chip" onclick="breathingEngine.setPattern('long')">4-6-8</button>
+            </div>
+        </section>
+
+        <!-- C: LIBRARY VIEW -->
+        <section id="library-view" class="view-section hidden">
+            <div class="library-header">
+                <input type="text" class="search-bar" placeholder="Search quotes..." id="search-input" oninput="app.filterQuotes()">
+                <div class="filter-chips" id="category-filters">
+                    <button class="chip active" onclick="app.setCategory('All')">All</button>
+                    <!-- Generated via JS -->
+                </div>
+            </div>
+            <div class="quotes-grid" id="quotes-grid">
+                <!-- Generated via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toast">Copied ✓</div>
+
+    <script>
+        /**
+         * DATA: Quotes Database
+         */
+        const QUOTES_DB = [
+            // Acceptance (ACT)
+            { t: "Let the thought be here — it will leave on its own.", c: "Acceptance" },
+            { t: "You don’t have to solve this feeling — just allow it.", c: "Acceptance" },
+            { t: "Anxiety rises and falls like a wave. Let it move.", c: "Acceptance" },
+            { t: "You are allowed to feel uncomfortable; you’re still safe.", c: "Acceptance" },
+            { t: "Nothing you feel right now is permanent.", c: "Acceptance" },
+            { t: "The feeling is intense, not dangerous.", c: "Acceptance" },
+            // Cognitive (CBT)
+            { t: "This thought is not a threat — just a mental event.", c: "Cognitive" },
+            { t: "My mind is noisy today, and that’s okay.", c: "Cognitive" },
+            { t: "I don’t need to believe every thought I notice.", c: "Cognitive" },
+            { t: "I can let this thought pass like a cloud.", c: "Cognitive" },
+            { t: "The story my mind tells isn’t the whole truth.", c: "Cognitive" },
+            { t: "A thought cannot harm me; it's only words in my head.", c: "Cognitive" },
+            // Self-Compassion
+            { t: "You deserve gentleness, even from yourself.", c: "Compassion" },
+            { t: "Rest is productive when you’re healing.", c: "Compassion" },
+            { t: "Your value isn’t measured by how calm you are.", c: "Compassion" },
+            { t: "You’re doing the best you can with the tools you have.", c: "Compassion" },
+            { t: "Breathe. You don’t have to carry everything today.", c: "Compassion" },
+            { t: "You’re allowed to be imperfect and still be enough.", c: "Compassion" },
+            { t: "You are not alone in this human experience.", c: "Compassion" },
+            // Safety & Grounding
+            { t: "There is no emergency in this moment.", c: "Safety" },
+            { t: "Right now, in this exact second, I am safe.", c: "Safety" },
+            { t: "I can feel the ground supporting me.", c: "Safety" },
+            { t: "Nothing is attacking me — this is a false alarm.", c: "Safety" },
+            { t: "I can slow down; there is time.", c: "Safety" },
+            { t: "My breath brings me back to safety.", c: "Safety" },
+            // Breathing
+            { t: "One slow breath can reset your system.", c: "Breathing" },
+            { t: "Inhale peace, exhale pressure.", c: "Breathing" },
+            { t: "Your breath knows the way back home.", c: "Breathing" },
+            { t: "Slow down your breath, and your mind will follow.", c: "Breathing" }
+        ];
+
+        /**
+         * AUDIO ENGINE (Web Audio API)
+         */
+        const audioEngine = {
+            ctx: null,
+            noiseNode: null,
+            gainNode: null,
+            state: 'off', // off, nature, rain
+            
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+            },
+
+            // A simplified noise generator since true pink noise is complex for 1 file
+            playNoise(type) {
+                if(this.state === type) return; 
+                this.stop();
+                this.init();
+                
+                // Resume context if suspended (browser policy)
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+
+                this.state = type;
+                
+                const bufferSize = this.ctx.sampleRate * 2;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                
+                // Fill with white noise
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                this.noiseNode = this.ctx.createBufferSource();
+                this.noiseNode.buffer = buffer;
+                this.noiseNode.loop = true;
+
+                // Filter to shape the sound
+                const filter = this.ctx.createBiquadFilter();
+                
+                if (type === 'rain') {
+                    // Rain: Pink-ish, slight bandpass
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 800;
+                } else if (type === 'nature') {
+                    // Nature/Ocean: Brown-ish, very low
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 300;
+                }
+
+                this.gainNode = this.ctx.createGain();
+                this.gainNode.gain.setValueAtTime(0, this.ctx.currentTime);
+                this.gainNode.gain.linearRampToValueAtTime(0.05, this.ctx.currentTime + 1); // Fade in
+
+                this.noiseNode.connect(filter);
+                filter.connect(this.gainNode);
+                this.gainNode.connect(this.ctx.destination);
+                this.noiseNode.start();
+
+                this.updateUI();
+            },
+
+            playBell() {
+                if (!this.ctx) this.init();
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(220, this.ctx.currentTime); // A3
+                
+                gain.gain.setValueAtTime(0, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.1, this.ctx.currentTime + 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 3);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + 3.1);
+            },
+
+            stop() {
+                if (this.noiseNode) {
+                    try {
+                        this.gainNode.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 0.5);
+                        setTimeout(() => {
+                            if(this.noiseNode) this.noiseNode.stop();
+                            this.noiseNode = null;
+                        }, 500);
+                    } catch(e) {}
+                }
+                this.state = 'off';
+                this.updateUI();
+            },
+
+            toggleSound() {
+                if (this.state === 'off') this.playNoise('nature');
+                else if (this.state === 'nature') this.playNoise('rain');
+                else this.stop();
+            },
+
+            updateUI() {
+                const label = document.getElementById('sound-label');
+                const icon = document.getElementById('sound-icon');
+                if(this.state === 'off') {
+                    label.textContent = "Off";
+                    icon.innerHTML = '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+                } else if (this.state === 'nature') {
+                    label.textContent = "Waves";
+                    icon.innerHTML = '<path d="M2 12h20"></path><path d="M2 12c0 5 4 9 10 9s10-4 10-9"></path>';
+                } else {
+                    label.textContent = "Rain";
+                    icon.innerHTML = '<line x1="16" y1="13" x2="16" y2="21"></line><line x1="8" y1="13" x2="8" y2="21"></line><line x1="12" y1="15" x2="12" y2="23"></line><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path>';
+                }
+            }
+        };
+
+        /**
+         * BREATHING ENGINE
+         */
+        const breathingEngine = {
+            active: false,
+            phase: 'idle', // inhale, hold, exhale
+            startTime: 0,
+            frameId: null,
+            settings: {
+                short: { inhale: 4000, hold: 4000, exhale: 8000 },
+                long: { inhale: 4000, hold: 6000, exhale: 8000 }
+            },
+            currentSetting: 'short',
+            
+            // DOM Elements
+            elCircle: document.getElementById('breath-circle'),
+            elText: document.getElementById('breath-instruction'),
+            
+            start() {
+                this.active = true;
+                this.phase = 'exhale'; // Start with an exhale to empty lungs
+                this.startTime = performance.now();
+                this.loop(performance.now());
+                audioEngine.playBell(); // Initial bell
+                // Apply transition styles for smooth scaling
+                this.elCircle.style.transition = 'transform 0.5s ease-out, background-color 0.5s ease-out';
+            },
+
+            stop() {
+                this.active = false;
+                cancelAnimationFrame(this.frameId);
+                // Reset styles
+                this.elCircle.style.transform = 'scale(1)';
+                this.elCircle.style.backgroundColor = 'var(--col-blue-primary)';
+                this.elText.textContent = "Prepare...";
+                this.elCircle.style.transition = ''; // Remove animation style for fast reset
+            },
+
+            setPattern(type) {
+                this.currentSetting = type;
+                document.querySelectorAll('.control-chip').forEach(b => b.classList.remove('active'));
+                event.target.classList.add('active');
+            },
+
+            loop(now) {
+                if (!this.active) return;
+
+                const cfg = this.settings[this.currentSetting];
+                const elapsed = now - this.startTime;
+                
+                // State Machine
+                if (this.phase === 'inhale') {
+                    if (elapsed >= cfg.inhale) {
+                        this.transition('hold');
+                        return;
+                    }
+                    // Visuals
+                    const progress = elapsed / cfg.inhale;
+                    this.render(1 + (progress * 1.5), 'var(--col-blue-primary)', `Inhale slowly...`);
+                    
+                } else if (this.phase === 'hold') {
+                    if (elapsed >= cfg.hold) {
+                        this.transition('exhale');
+                        return;
+                    }
+                    // Hold color: neutral mint
+                    this.render(2.5, 'var(--col-mint-primary)', `Hold...`); 
+
+                } else if (this.phase === 'exhale') {
+                    if (elapsed >= cfg.exhale) {
+                        this.transition('inhale');
+                        return;
+                    }
+                    const progress = elapsed / cfg.exhale;
+                    // Exhale color: lavender mist (tension release)
+                    this.render(2.5 - (progress * 1.5), 'var(--col-lav-mist)', `Exhale gently...`); 
+                }
+
+                this.frameId = requestAnimationFrame(t => this.loop(t));
+            },
+
+            transition(nextPhase) {
+                this.phase = nextPhase;
+                this.startTime = performance.now();
+                
+                // Play subtle bell
+                audioEngine.playBell();
+                
+                // Vibration on mobile
+                if (navigator.vibrate && nextPhase === 'inhale') navigator.vibrate(50);
+
+                this.loop(this.startTime);
+            },
+
+            render(scale, color, text) {
+                this.elCircle.style.transform = `scale(${scale})`;
+                this.elCircle.style.backgroundColor = color;
+                this.elText.textContent = text;
+            }
+        };
+
+        /**
+         * APP CONTROLLER
+         */
+        const app = {
+            favorites: JSON.parse(localStorage.getItem('anxiolysis_favs')) || [],
+            currentCategory: 'All',
+            currentQuote: null,
+            quoteInterval: null,
+
+            init() {
+                this.startQuoteRotation();
+                this.renderLibrary();
+                
+                // Init theme
+                if (localStorage.getItem('theme') === 'night') {
+                    document.documentElement.setAttribute('data-theme', 'night');
+                }
+                this.navTo('home'); // Ensure we start on home
+            },
+
+            // Navigation
+            navTo(viewId) {
+                document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+                document.getElementById(viewId + '-view').classList.remove('hidden');
+                
+                // Update Nav State
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                const btnIndex = viewId === 'home' ? 0 : 1;
+                document.querySelectorAll('.nav-btn')[btnIndex].classList.add('active');
+
+                // Logic hooks
+                if (viewId === 'home') this.startQuoteRotation();
+                else this.stopQuoteRotation();
+
+                if (viewId !== 'breathing') breathingEngine.stop();
+            },
+
+            // Home Quote Logic
+            startQuoteRotation() {
+                this.showRandomQuote();
+                if (this.quoteInterval) clearInterval(this.quoteInterval);
+                this.quoteInterval = setInterval(() => this.showRandomQuote(), 15000);
+            },
+            
+            stopQuoteRotation() {
+                clearInterval(this.quoteInterval);
+            },
+
+            showRandomQuote() {
+                const elText = document.getElementById('home-quote-text');
+                const elCat = document.getElementById('home-quote-cat');
+                
+                // Use class for fade out transition
+                elText.classList.remove('fade-in');
+                elText.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    const q = QUOTES_DB[Math.floor(Math.random() * QUOTES_DB.length)];
+                    this.currentQuote = q;
+                    elText.innerText = `"${q.t}"`;
+                    elCat.innerText = q.c;
+                    
+                    // Use class for fade in transition
+                    elText.classList.remove('fade-out');
+                    elText.classList.add('fade-in');
+
+                    this.updateHeartIcon();
+                }, 500);
+            },
+
+            toggleFavoriteHome() {
+                if(!this.currentQuote) return;
+                this.toggleFavorite(this.currentQuote.t);
+                this.updateHeartIcon();
+            },
+
+            updateHeartIcon() {
+                if(!this.currentQuote) return;
+                const isFav = this.favorites.includes(this.currentQuote.t);
+                const heart = document.getElementById('home-heart');
+                heart.style.fill = isFav ? 'var(--col-text-heading)' : 'none';
+                heart.style.color = isFav ? 'var(--col-text-heading)' : 'var(--col-text-muted)';
+            },
+
+            // Breathing Logic
+            startBreathing() {
+                this.navTo('breathing');
+                // Small delay for smooth transition
+                setTimeout(() => breathingEngine.start(), 500);
+            },
+            
+            stopBreathing() {
+                this.navTo('home');
+            },
+
+            panicMode() {
+                breathingEngine.setPattern('short'); // Force short pattern for quick regulation
+                this.startBreathing();
+            },
+
+            // Theme Logic
+            toggleTheme() {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'night' ? 'day' : 'night';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+            },
+
+            // Library Logic
+            renderLibrary() {
+                // Generate Categories
+                const cats = ['All', ...new Set(QUOTES_DB.map(q => q.c))];
+                const catContainer = document.getElementById('category-filters');
+                catContainer.innerHTML = cats.map(c => 
+                    `<button class="chip ${c === 'All' ? 'active' : ''}" onclick="app.setCategory('${c}')">${c}</button>`
+                ).join('');
+
+                this.filterQuotes();
+            },
+
+            setCategory(cat) {
+                this.currentCategory = cat;
+                document.querySelectorAll('#category-filters .chip').forEach(c => {
+                    c.classList.toggle('active', c.innerText === cat);
+                });
+                this.filterQuotes();
+            },
+
+            filterQuotes() {
+                const search = document.getElementById('search-input').value.toLowerCase();
+                const grid = document.getElementById('quotes-grid');
+                
+                const filtered = QUOTES_DB.filter(q => {
+                    const matchCat = this.currentCategory === 'All' || q.c === this.currentCategory;
+                    const matchSearch = q.t.toLowerCase().includes(search) || q.c.toLowerCase().includes(search);
+                    return matchCat && matchSearch;
+                });
+
+                grid.innerHTML = filtered.map(q => {
+                    const isFav = this.favorites.includes(q.t);
+                    return `
+                    <div class="quote-card card-cat-${q.c}" aria-label="Quote from ${q.c} category: ${q.t}">
+                        <p>${q.t}</p>
+                        <div class="card-actions">
+                            <span style="font-size:12px; margin-right:auto; align-self:center; color:var(--col-text-muted);">${q.c}</span>
+                            <button class="action-btn" onclick="app.copyText('${q.t.replace(/'/g, "\\'")}')" aria-label="Copy quote">
+                                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                            <button class="action-btn" onclick="app.toggleFavorite('${q.t.replace(/'/g, "\\'")}')" aria-label="Favorite quote">
+                                <svg viewBox="0 0 24 24" style="fill:${isFav ? 'currentColor' : 'none'}; color:${isFav ? 'var(--col-text-heading)' : 'var(--col-text-muted)'}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                `}).join('');
+            },
+
+            toggleFavorite(text) {
+                if (this.favorites.includes(text)) {
+                    this.favorites = this.favorites.filter(t => t !== text);
+                } else {
+                    this.favorites.push(text);
+                }
+                localStorage.setItem('anxiolysis_favs', JSON.stringify(this.favorites));
+                
+                // Refresh if in library
+                if (!document.getElementById('library-view').classList.contains('hidden')) {
+                    this.filterQuotes();
+                } else {
+                    // Refresh heart in Home
+                    this.updateHeartIcon();
+                }
+            },
+
+            copyText(text) {
+                // Use document.execCommand('copy') as navigator.clipboard.writeText() may not work in iframes
+                const el = document.createElement('textarea');
+                el.value = text;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2000);
+            }
+        };
+
+        // Boot
+        window.addEventListener('DOMContentLoaded', () => app.init());
+
+    </script>
+</body>
+</html>
